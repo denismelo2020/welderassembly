@@ -219,6 +219,7 @@ def page(lang, photos, slot):
         <div><h3>Filipe Lima</h3><p>{esc(t['role_ops'])}</p></div></div>
         <div class="person"><img src="{pre}team/denis-wilson-melo.jpg" width="298" height="372" alt="Denis Wilson Melo" loading="lazy">
         <div><h3>Denis Wilson Melo</h3><p>{esc(t['role_adm'])}</p></div></div>
+        <p class="team-note">{esc(t['team_p'])}</p>
       </div>
     </div>
     <form class="form" id="form" data-to="{CONTACT['email']}" data-wa="{CONTACT['wa']}" data-subject="{esc(t['mail_subject'])}"

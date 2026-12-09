@@ -162,3 +162,4 @@ h3{font-size:24px;font-weight:700;margin-bottom:8px}
 .legal h2{font-size:24px;margin:34px 0 12px;color:var(--spark)}
 .legal p{color:#c9d0d7;margin-bottom:12px}
 .legal .lead{font-size:17px;color:var(--txt)}
+.team-note{margin-top:14px;padding:14px 18px;border-left:3px solid var(--spark);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--txt);font-size:15px}
