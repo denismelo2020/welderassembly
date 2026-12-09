@@ -89,12 +89,12 @@ h3{font-size:24px;font-weight:700;margin-bottom:8px}
 .person h3{margin-bottom:2px}.person p{color:var(--spark);font-weight:500;font-size:15px}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .cinfo{list-style:none;display:grid;gap:12px}
 .cinfo a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;transition:border-color .2s}
 .cinfo a:hover{border-color:var(--spark)}
 .cinfo b{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--spark)}
-.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.form{display:grid;gap:14px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .form label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
 .form input,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--txt);font:inherit;resize:vertical}
 .form input:focus,.form textarea:focus{outline:2px solid var(--spark);outline-offset:-1px;border-color:transparent}
