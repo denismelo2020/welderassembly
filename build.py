@@ -7,11 +7,14 @@ rodadas conforme o EXIF e gravadas sem metadados (sem GPS).
 No GitHub isto corre sozinho (.github/workflows/build.yml) a cada envio.
 """
 import os, sys, json, html, shutil
+from urllib.parse import quote
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "site"))
 from i18n import T
+from legendas import legenda
+from privacidade import P, ATUALIZADO
 
 FOTOS = os.path.join(ROOT, "fotos")
 DOCS = os.path.join(ROOT, "docs")
@@ -40,7 +43,7 @@ def optimize(name):
     """Cria versão grande (1600px) e miniatura (640px) em docs/img/w/."""
     src = os.path.join(FOTOS, name)
     stem = os.path.splitext(name)[0]
-    out = {"l": f"img/w/{stem}.jpg", "t": f"img/w/{stem}_t.jpg"}
+    out = {"l": f"img/w/{stem}.jpg", "t": f"img/w/{stem}_t.jpg", "n": name}
     big, thumb = os.path.join(DOCS, out["l"]), os.path.join(DOCS, out["t"])
     if not (os.path.exists(big) and os.path.exists(thumb)
             and os.path.getmtime(big) >= os.path.getmtime(src)):
@@ -55,6 +58,16 @@ def optimize(name):
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def lang_url(l, slug=""):
+    """Caminho a partir da raiz: /, /es/, /privacidade/, /es/privacidad/ ..."""
+    base = "/" if l == "pt" else f"/{l}/"
+    return base + (slug + "/" if slug else "")
+
+
+def wa_link(lang):
+    return f'https://wa.me/{CONTACT["wa"]}?text={quote(T[lang]["wa_text"])}'
 
 
 ICONS = [
@@ -101,12 +114,13 @@ def page(lang, photos, slot):
                   for i, (h, p) in enumerate(t["why"]))
     gal = "".join(
         f'<a class="g{" hide" if i >= VISIBLE else ""}" href="{pre}{p["l"]}" data-i="{i}">'
-        f'<img src="{pre}{p["t"]}" width="{p["w"]}" height="{p["h"]}" alt="{esc(t["work_h2"])} {i+1}" loading="lazy" decoding="async"></a>'
+        f'<img src="{pre}{p["t"]}" width="{p["w"]}" height="{p["h"]}" alt="{esc(legenda(p["n"], lang))}" loading="lazy" decoding="async"></a>'
         for i, p in enumerate(photos))
     more = f'<button class="btn ghost" id="more">{esc(t["more"])} ({len(photos)-VISIBLE})</button>' if len(photos) > VISIBLE else ""
     secs = "".join(f'<div class="sec">{svg(SEC_ICONS[i])}<span>{esc(s)}</span></div>' for i, s in enumerate(t["sec"]))
     proc = "".join(f'<li><b>{i+1}</b><h3>{esc(h)}</h3><p>{esc(p)}</p></li>' for i, (h, p) in enumerate(t["proc"]))
-    wa = f'https://wa.me/{CONTACT["wa"]}'
+    wa = wa_link(lang)
+    priv = pre + lang_url(lang, t["priv_slug"]).lstrip("/")
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Welder Assembly",
           "url": SITE_URL, "email": CONTACT["email"], "telephone": CONTACT["phone"],
           "image": SITE_URL + "/" + slot["hero"]["l"], "description": t["desc"],
@@ -128,8 +142,7 @@ def page(lang, photos, slot):
 <meta property="og:image" content="{SITE_URL}/{slot['hero']['l']}">
 <meta name="theme-color" content="#0f1114">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{pre}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -151,7 +164,7 @@ def page(lang, photos, slot):
     <p class="kicker">{esc(t['hero_kicker'])}</p>
     <h1>{esc(t['hero_h1'])}</h1>
     <p class="lead">{esc(t['hero_p'])}</p>
-    <div class="btns"><a class="btn" href="#contacto">{esc(t['cta'])}</a><a class="btn ghost" href="#trabalhos">{esc(t['hero_btn2'])}</a></div>
+    <div class="btns"><a class="btn" href="#contacto">{esc(t['cta'])}</a><a class="btn wa-btn" href="{wa}" target="_blank" rel="noopener">{WA_ICON}{esc(t['wa_btn'])}</a><a class="btn ghost" href="#trabalhos">{esc(t['hero_btn2'])}</a></div>
   </div>
 </section>
 
@@ -208,22 +221,25 @@ def page(lang, photos, slot):
         <div><h3>Denis Wilson Melo</h3><p>{esc(t['role_adm'])}</p></div></div>
       </div>
     </div>
-    <form class="form" id="form" data-to="{CONTACT['email']}" data-subject="{esc(t['mail_subject'])}">
+    <form class="form" id="form" data-to="{CONTACT['email']}" data-wa="{CONTACT['wa']}" data-subject="{esc(t['mail_subject'])}"
+      data-head="{esc(t['f_head'])}" data-ln="{esc(t['f_name'])}" data-le="{esc(t['f_email'])}" data-lp="{esc(t['f_phone'])}">
       <label>{esc(t['f_name'])}<input name="n" required autocomplete="name"></label>
       <label>{esc(t['f_email'])}<input name="e" type="email" required autocomplete="email"></label>
       <label>{esc(t['f_phone'])}<input name="p" type="tel" autocomplete="tel"></label>
       <label>{esc(t['f_msg'])}<textarea name="m" rows="5" required></textarea></label>
-      <button class="btn" type="submit">{esc(t['f_send'])}</button>
+      <div class="btns"><button class="btn wa-btn" type="submit" name="via" value="wa">{WA_ICON}{esc(t['f_send_wa'])}</button>
+      <button class="btn ghost" type="submit" name="via" value="mail">{esc(t['f_send_mail'])}</button></div>
+      <p class="fnote">{esc(t['f_note'])} <a href="{priv}">{esc(t['priv'])}</a>.</p>
     </form>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap fbar"><span class="logo">{LOGO}</span><span>{esc(t['footer'])}</span><span>© <span id="y">2026</span> Welder Assembly · {DOMAIN}</span></div>
+  <div class="wrap fbar"><span class="logo">{LOGO}</span><span>{esc(t['footer'])}</span><span><a href="{priv}">{esc(t['priv'])}</a> · © <span id="y">2026</span> Welder Assembly · {DOMAIN}</span></div>
 </footer>
 
-<a class="wa" href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+<a class="wa" href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_ICON}</a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true">
   <button class="lb-x" aria-label="{esc(t['close'])}">×</button>
@@ -237,9 +253,61 @@ def page(lang, photos, slot):
 """
 
 
+WA_ICON = '''<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'''
+
 LOGO = ('<svg viewBox="0 0 220 40" class="logo-svg" role="img" aria-label="Welder Assembly">'
         '<path d="M4 6h8l5 20 6-20h6l6 20 5-20h8l-9 30h-7l-6-19-6 19h-7z" fill="var(--spark)"/>'
         '<text x="58" y="20" class="l1">WELDER</text><text x="58" y="36" class="l2">ASSEMBLY</text></svg>')
+
+
+def privacy_page(lang):
+    t, pp = T[lang], P[lang]
+    pre = "../" if lang == "pt" else "../../"
+    url = SITE_URL + lang_url(lang, t["priv_slug"])
+    home = pre + lang_url(lang).lstrip("/")
+    alts = "\n".join(f'<link rel="alternate" hreflang="{T[l]["html_lang"]}" href="{SITE_URL}{lang_url(l, T[l]["priv_slug"])}">'
+                     for l in LANGS)
+    langsw = "".join(
+        f'<a href="{pre}{lang_url(l, T[l]["priv_slug"]).lstrip("/")}" lang="{T[l]["html_lang"]}"'
+        f'{" aria-current=\"true\"" if l==lang else ""}>{l.upper()}</a>' for l in LANGS)
+    fill = lambda x: esc(x.format(email=CONTACT["email"], phone=CONTACT["phone"]))
+    body = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{fill(x)}</p>" for x in ps) for h, ps in pp["s"])
+    title = f"{t['priv']} | Welder Assembly"
+    return f"""<!doctype html>
+<html lang="{t['html_lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(pp['intro'][:155])}">
+<link rel="canonical" href="{url}">
+{alts}
+<meta name="theme-color" content="#0f1114">
+<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{pre}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{pre}style.css">
+</head>
+<body>
+<header class="top solid">
+  <div class="wrap bar lbar">
+    <a class="logo" href="{home}" aria-label="Welder Assembly">{LOGO}</a>
+    <div class="langs">{langsw}</div>
+    <a class="btn sm ghost" href="{home}">{esc(t['back'])}</a>
+  </div>
+</header>
+<main class="wrap legal">
+  <h1>{esc(t['priv'])}</h1>
+  <p class="upd">{esc(pp['upd'])}: {esc(ATUALIZADO[lang])}</p>
+  <p class="lead">{esc(pp['intro'])}</p>
+  {body}
+</main>
+<footer class="foot">
+  <div class="wrap fbar"><span class="logo">{LOGO}</span><span>{esc(t['footer'])}</span><span>© 2026 Welder Assembly · {DOMAIN}</span></div>
+</footer>
+<a class="wa" href="{wa_link(lang)}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_ICON}</a>
+</body>
+</html>
+"""
 
 
 def main():
@@ -262,13 +330,19 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(lang, gallery, slot))
-    shutil.copytree(os.path.join(ROOT, "site", "team"), os.path.join(DOCS, "team"), dirs_exist_ok=True)
+        pd = os.path.join(d, T[lang]["priv_slug"])
+        os.makedirs(pd, exist_ok=True)
+        with open(os.path.join(pd, "index.html"), "w", encoding="utf-8") as f:
+            f.write(privacy_page(lang))
+    for sub in ("team", "fonts"):
+        shutil.copytree(os.path.join(ROOT, "site", sub), os.path.join(DOCS, sub), dirs_exist_ok=True)
     for f in ("style.css", "main.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, "site", f), os.path.join(DOCS, f))
     with open(os.path.join(DOCS, "CNAME"), "w") as f:
         f.write(DOMAIN + "\n")
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
-    urls = "".join(f"<url><loc>{SITE_URL}{'/' if l=='pt' else '/'+l+'/'}</loc></url>" for l in LANGS)
+    urls = "".join(f"<url><loc>{SITE_URL}{lang_url(l, slug)}</loc></url>"
+                   for l in LANGS for slug in ("", T[l]["priv_slug"]))
     with open(os.path.join(DOCS, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     with open(os.path.join(DOCS, "robots.txt"), "w") as f:

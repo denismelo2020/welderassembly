@@ -40,6 +40,10 @@ T = {
   "mail_subject": "Pedido de orçamento - site",
   "whats": "WhatsApp", "phone": "Telefone", "email": "Email",
   "team_h": "A nossa equipa", "role_ops": "Diretor Operacional e Técnico", "role_adm": "Diretor Administrativo e Tecnológico",
+  "wa_btn": "Falar no WhatsApp", "wa_text": "Olá, gostaria de pedir um orçamento.",
+  "f_send_wa": "Enviar por WhatsApp", "f_send_mail": "Enviar por email", "f_head": "Pedido de orçamento",
+  "f_note": "Ao enviar, abre o WhatsApp ou o seu email com a mensagem pronta. Os seus dados são tratados de acordo com a",
+  "priv": "Política de privacidade", "priv_slug": "privacidade", "back": "Voltar ao site",
   "footer": "Soldadura, serralharia, estruturas metálicas e coberturas.",
 },
 "es": {
@@ -81,6 +85,10 @@ T = {
   "mail_subject": "Solicitud de presupuesto - web",
   "whats": "WhatsApp", "phone": "Teléfono", "email": "Email",
   "team_h": "Nuestro equipo", "role_ops": "Director Operativo y Técnico", "role_adm": "Director Administrativo y Tecnológico",
+  "wa_btn": "Hablar por WhatsApp", "wa_text": "Hola, me gustaría pedir un presupuesto.",
+  "f_send_wa": "Enviar por WhatsApp", "f_send_mail": "Enviar por email", "f_head": "Solicitud de presupuesto",
+  "f_note": "Al enviar, se abre WhatsApp o su email con el mensaje preparado. Sus datos se tratan de acuerdo con la",
+  "priv": "Política de privacidad", "priv_slug": "privacidad", "back": "Volver a la web",
   "footer": "Soldadura, cerrajería, estructuras metálicas y cubiertas.",
 },
 "en": {
@@ -122,6 +130,10 @@ T = {
   "mail_subject": "Quote request - website",
   "whats": "WhatsApp", "phone": "Phone", "email": "Email",
   "team_h": "Our team", "role_ops": "Operations and Technical Director", "role_adm": "Administrative and Technology Director",
+  "wa_btn": "Chat on WhatsApp", "wa_text": "Hello, I would like to request a quote.",
+  "f_send_wa": "Send via WhatsApp", "f_send_mail": "Send via email", "f_head": "Quote request",
+  "f_note": "Sending opens WhatsApp or your email app with the message ready. Your data is handled in line with our",
+  "priv": "Privacy policy", "priv_slug": "privacy", "back": "Back to the website",
   "footer": "Welding, metalwork, steel structures and roofing.",
 },
 "fr": {
@@ -163,6 +175,10 @@ T = {
   "mail_subject": "Demande de devis - site",
   "whats": "WhatsApp", "phone": "Téléphone", "email": "Email",
   "team_h": "Notre équipe", "role_ops": "Directeur Opérationnel et Technique", "role_adm": "Directeur Administratif et Technologique",
+  "wa_btn": "Écrire sur WhatsApp", "wa_text": "Bonjour, je souhaiterais demander un devis.",
+  "f_send_wa": "Envoyer par WhatsApp", "f_send_mail": "Envoyer par email", "f_head": "Demande de devis",
+  "f_note": "L'envoi ouvre WhatsApp ou votre messagerie avec le message prêt. Vos données sont traitées conformément à notre",
+  "priv": "Politique de confidentialité", "priv_slug": "confidentialite", "back": "Retour au site",
   "footer": "Soudure, serrurerie, charpentes métalliques et couverture.",
 },
 }

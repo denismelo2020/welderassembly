@@ -29,12 +29,19 @@
   var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));sx=null});
 
-  // formulário -> email
+  // formulário -> WhatsApp (por defeito) ou email, com a mensagem pronta
   var f=document.getElementById('form');
   f.addEventListener('submit',function(e){
-    e.preventDefault();var d=new FormData(f);
-    var body=d.get('m')+'\n\n--\n'+d.get('n')+'\n'+d.get('e')+(d.get('p')?'\n'+d.get('p'):'');
-    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(body);
+    e.preventDefault();var d=new FormData(f),s=f.dataset;
+    var via=(e.submitter&&e.submitter.value)||'wa';
+    if(via==='mail'){
+      var body=d.get('m')+'\n\n--\n'+d.get('n')+'\n'+d.get('e')+(d.get('p')?'\n'+d.get('p'):'');
+      location.href='mailto:'+s.to+'?subject='+encodeURIComponent(s.subject)+'&body='+encodeURIComponent(body);
+      return;
+    }
+    var txt=s.head+'\n\n'+d.get('m')+'\n\n'+s.ln+': '+d.get('n')+'\n'+s.le+': '+d.get('e')+(d.get('p')?'\n'+s.lp+': '+d.get('p'):'');
+    var url='https://wa.me/'+s.wa+'?text='+encodeURIComponent(txt);
+    var w=window.open(url,'_blank','noopener');if(!w)location.href=url;
   });
 
   // animação ao aparecer

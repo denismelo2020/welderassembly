@@ -1,3 +1,9 @@
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
 :root{
   --bg:#0f1114;--bg2:#161a1f;--card:#1c2128;--line:#2c333d;
   --txt:#eceff2;--mut:#9ea8b3;--spark:#ff7a18;--spark2:#ffb347;
@@ -138,3 +144,21 @@ h3{font-size:24px;font-weight:700;margin-bottom:8px}
   .logo-svg{height:30px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* botões WhatsApp, nota do formulário, política de privacidade */
+.btn.wa-btn{background:#25d366;color:#08210f}
+.btn.wa-btn:hover{box-shadow:0 10px 30px -8px rgba(37,211,102,.55)}
+.btn.wa-btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.form .btns .btn{justify-self:auto}
+.fnote{font-size:13px;color:var(--mut);line-height:1.5}
+.fnote a,.foot a{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
+.fnote a:hover,.foot a:hover{color:var(--spark)}
+.legal{max-width:820px;padding-top:130px;padding-bottom:80px}
+.lbar .langs{order:0;margin-left:auto}
+.lbar .btn{white-space:nowrap}
+@media (max-width:560px){.lbar{gap:12px}.lbar .logo-svg{height:26px}.lbar .btn.sm{display:none}.legal{padding-top:100px}}
+.legal h1{font-size:clamp(34px,5vw,52px);margin-bottom:10px}
+.legal .upd{color:var(--mut);font-size:14px;margin-bottom:28px}
+.legal h2{font-size:24px;margin:34px 0 12px;color:var(--spark)}
+.legal p{color:#c9d0d7;margin-bottom:12px}
+.legal .lead{font-size:17px;color:var(--txt)}
